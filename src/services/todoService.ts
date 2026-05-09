@@ -28,7 +28,7 @@ export async function fetchTodoTypesApi(page = 1, per_page = 5, search = ''): Pr
   return { data: list, meta }
 }
 
-export async function fetchTodosByTypeApi(typeId: string, page = 1, per_page = 5, filters: any = {}): Promise<{ data: Todo[]; meta: any }>{
+export async function fetchTodosByTypeApi(typeId: string, page = 1, per_page = 5, filters: any = {}): Promise<{ data: Todo[]; meta: any }> {
   const res = await axios.get(`${apiUrl}/api/todo-types/${typeId}`, { params: { page, per_page, ...filters } })
   const raw = res.data || {}
   const todosRaw = raw.todos && Array.isArray(raw.todos.data) ? raw.todos.data : []
@@ -39,7 +39,7 @@ export async function fetchTodosByTypeApi(typeId: string, page = 1, per_page = 5
     completed: !!t.is_completed,
     typeId: String(t.todo_type_id ?? t.type_id ?? typeId),
     createdAt: t.created_at,
-    dueDate: t.due_date
+    due_date: t.due_date
   }))
   const meta = {
     current_page: raw.todos?.current_page ?? 1,
@@ -69,7 +69,8 @@ export async function createTodoApi(todo: TodoInput) {
     title: todo.title,
     description: todo.description,
     is_completed: !!todo.completed,
-    due_date: todo.dueDate
+    due_date:
+      todo.due_date
   })
   return res.data
 }
@@ -79,6 +80,8 @@ export async function updateTodoApi(id: string, typeId: string, updates: Partial
   if (updates.title !== undefined) payload.title = updates.title
   if (updates.description !== undefined) payload.description = updates.description
   if (updates.completed !== undefined) payload.is_completed = updates.completed
+  if (updates.due_date !== undefined) { payload.due_date = updates.due_date
+  }
   const res = await axios.put(`${apiUrl}/api/todo-types/${typeId}/todos/${id}`, payload)
   return res.data
 }

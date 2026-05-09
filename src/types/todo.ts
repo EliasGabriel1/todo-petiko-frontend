@@ -14,7 +14,7 @@ export interface Todo {
   completed?: boolean
   typeId?: string
   createdAt?: string | Date
-  dueDate?: string | Date
+  due_date?:  Date
 }
 
 export type TodoTypeInput = Omit<TodoType, 'id'>

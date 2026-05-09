@@ -56,13 +56,14 @@ const openForm = (todo?: Todo) => {
   }
 }
 
-const handleSaveTodo = async (todoData: any) => {
+const handleSaveTodo = async (todoData: Todo) => {
   if (!selectedTypeId.value && !todoData.typeId) {
     toast.show('Selecione um tipo antes de criar/editar a tarefa', 'error')
     return
   }
 
-  if (editingTodo.value.length === 0) {
+  console.log('handleSaveTodo', { todoData, editingTodo: editingTodo.value })
+  if (editingTodo.value && Object.keys(editingTodo.value).length > 0) {
     const res = await updateTodo(editingTodo.value.id, todoData)
     if (!res.success) toast.show('Erro ao atualizar tarefa: ' + (res.message || ''), 'error')
     else {
@@ -145,32 +146,34 @@ watch(todoTypes, (val) => {
   <div class="container">
 
     <main class="main-content">
-      <div class="page-header">
-        <h2>Minhas Tarefas</h2>
-        <button @click="openForm()" class="btn btn-primary btn-border" :disabled="isPostingTodo || !isAdmin"  
-         :class="{ 'btn-disabled': !isAdmin }">
-           <span v-if="isPostingTodo" style="display:inline-flex;align-items:center;gap:8px">
-            <LoadingSpinner /> Criando...</span><span v-else>+ Nova Tarefa</span>
-          </button>
+      <div class="card">
+        <div class="page-header">
+          <h2>Minhas Tarefas</h2>
+          <button @click="openForm()" class="btn btn-primary btn-border" :disabled="isPostingTodo || !isAdmin"  
+          :class="{ 'btn-disabled': !isAdmin }">
+            <span v-if="isPostingTodo" style="display:inline-flex;align-items:center;gap:8px">
+              <LoadingSpinner /> Criando...</span><span v-else>+ Nova Tarefa</span>
+            </button>
+        </div>
+
+        <div class="search-bar">
+          <div style="display:flex;gap:12px;align-items:center">
+            <select v-model="selectedTypeId" @change="() => { if (selectedTypeId) fetchTodosByType(selectedTypeId, 1, itemsPerPage) }">
+              <option value="">Todos os tipos</option>
+              <option v-for="t in todoTypes" :key="t.id" :value="t.id">{{ t.name }}</option>
+            </select>
+
+            <input
+              v-model="searchQuery"
+              type="text"
+              placeholder="🔍 Buscar tarefas por título ou descrição..."
+              @input="handleSearch"
+            />
+          </div>
+        </div>
       </div>
 
       <div v-if="isLoadingTodos" style="text-align:center;margin:16px 0"><LoadingSpinner /></div>
-
-      <div class="search-bar">
-        <div style="display:flex;gap:12px;align-items:center">
-          <select v-model="selectedTypeId" @change="() => { if (selectedTypeId) fetchTodosByType(selectedTypeId, 1, itemsPerPage) }">
-            <option value="">Todos os tipos</option>
-            <option v-for="t in todoTypes" :key="t.id" :value="t.id">{{ t.name }}</option>
-          </select>
-
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="🔍 Buscar tarefas por título ou descrição..."
-            @input="handleSearch"
-          />
-        </div>
-      </div>
 
       <div v-if="!isLoadingTodos && filteredTodos.length === 0" class="empty-state">
         <p v-if="searchQuery">Nenhuma tarefa encontrada para "{{ searchQuery }}"</p>

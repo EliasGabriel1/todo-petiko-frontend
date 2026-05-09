@@ -112,7 +112,7 @@ const handleCloseForm = () => {
         <button @click="openForm()" class="btn btn-primary btn-border"   :disabled="isPostingTodo || !isAdmin" :class="{ 'btn-disabled': !isAdmin }">Criar primeiro tipo</button>
       </div>
 
-      <div v-else class="types-grid">
+      <div v-if="!isLoadingTodoTypes && todoTypes.length > 0" class="types-grid">
         <div v-for="type in todoTypes" :key="type.id" class="type-card">
           <div class="type-header" :style="{ backgroundColor: type.color }"></div>
           <div class="type-content">

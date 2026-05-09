@@ -22,7 +22,7 @@ const props = withDefaults(defineProps<Props>(), {
 const title = ref('')
 const description = ref('')
 const typeId = ref('')
-const dueDate = ref('')
+const due_date = ref('')
 const completed = ref(false)
 
 watch(
@@ -33,8 +33,8 @@ watch(
       description.value = newTodo.description
       typeId.value = newTodo.typeId
       completed.value = newTodo.completed
-      if (newTodo.dueDate) {
-        dueDate.value = new Date(newTodo.dueDate).toISOString().split('T')[0]
+      if (newTodo.due_date) {
+          due_date.value = newTodo.due_date.split('T')[0]
       }
 
     } else {
@@ -48,7 +48,7 @@ const resetForm = () => {
   title.value = ''
   description.value = ''
   typeId.value = props.todoTypes[0]?.id || ''
-  dueDate.value = ''
+  due_date.value = ''
   completed.value = false
 }
 
@@ -73,7 +73,7 @@ const handleSubmit = () => {
     description: description.value,
     typeId: typeId.value,
     completed: completed.value,
-    dueDate: dueDate.value ? new Date(dueDate.value) : undefined
+    due_date: due_date.value ? new Date(due_date.value): new Date()
   }
 
   emit('save', todoData)
@@ -89,7 +89,7 @@ const handleClose = () => {
   <div class="modal-overlay" @click.self="handleClose">
     <div class="modal">
       <div class="modal-header">
-        <h3>{{ todo ? 'Editar Tarefa' : 'Nova Tarefa' }}</h3>
+        <h3>{{ todo && todo.title && todo.title.length > 0 ? 'Editar Tarefa' : 'Nova Tarefa' }}</h3>
         <button @click="handleClose" class="close-btn">×</button>
       </div>
 
@@ -129,10 +129,10 @@ const handleClose = () => {
           </div>
 
           <div class="form-group">
-            <label for="dueDate">Data de Vencimento</label>
+            <label for="due_date">Data de Vencimento</label>
             <input
-              id="dueDate"
-              v-model="dueDate"
+              id="due_date"
+              v-model="due_date"
               type="date"
               :disabled="isWorking"
             />
@@ -156,8 +156,8 @@ const handleClose = () => {
             Cancelar
           </button>
           <button type="submit" class="btn btn-primary btn-border" :disabled="isWorking">
-            <span v-if="isWorking" style="display:inline-flex;align-items:center;gap:8px"><LoadingSpinner /> <span>{{ todo ? 'Atualizando...' : 'Criando...' }}</span></span>
-            <span v-else>{{ todo ? 'Atualizar' : 'Criar' }}</span>
+            <span v-if="isWorking" style="display:inline-flex;align-items:center;gap:8px"><LoadingSpinner /> <span>{{  todo && todo.title && todo.title.length > 0 ? 'Atualizando...' : 'Criando...' }}</span></span>
+            <span v-else>{{  todo && todo.title && todo.title.length > 0 ? 'Atualizar' : 'Criar' }}</span>
           </button>
         </div>
       </form>

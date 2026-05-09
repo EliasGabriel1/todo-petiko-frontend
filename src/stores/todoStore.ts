@@ -99,9 +99,13 @@ export function useTodoStore() {
     isPostingTodo.value = true
     try {
       const t = await createTodoApi(todo)
-      todos.value.unshift({ id: String(t.id), title: t.title, description: t.description, completed: !!t.is_completed, typeId: String(t.todo_type_id ?? t.type_id ?? todo.typeId), createdAt: t.created_at, dueDate: t.due_date })
+      console.log('Created todo', t)
+      todos.value.unshift({ id: String(t.id), title: t.title, description: t.description, completed: !!t.is_completed, typeId: String(t.todo_type_id ?? t.type_id ?? todo.typeId), createdAt: t.created_at, due_date: t.due_date })
+
       return { success: true, data: t }
+
     } catch (err: any) {
+
       return { success: false, message: err?.response?.data?.message || err.message || 'Failed to create todo' }
     } finally { isPostingTodo.value = false }
   }
@@ -111,10 +115,12 @@ export function useTodoStore() {
     try {
       const existing = todos.value.find(t => t.id === id)
       if (!existing) return { success: false, message: 'Todo not found locally' }
+
       const typeId = existing.typeId
       const t = await updateTodoApi(id, typeId, updates)
       const idx = todos.value.findIndex(x => x.id === String(t.id))
-      if (idx !== -1) todos.value[idx] = { ...todos.value[idx], title: t.title, description: t.description, completed: !!t.is_completed, dueDate: t.due_date }
+
+      if (idx !== -1) todos.value[idx] = { ...todos.value[idx], title: t.title, description: t.description, completed: !!t.is_completed, due_date: t.due_date }
       return { success: true, data: t }
     } catch (err: any) {
       return { success: false, message: err?.response?.data?.message || err.message || 'Failed to update todo' }

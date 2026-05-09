@@ -67,12 +67,14 @@ const handleLogin = async () => {
           />
         </div>
 
-        <button v-if="!loading" type="submit" class="btn btn-primary btn-border">
-          Entrar
-        </button>
-        <button v-else type="button" class="btn btn-primary btn-border" disabled>
-          Entrando...
-        </button>
+        <div class="form-group">
+            <button v-if="!loading" type="submit" class="btn btn-primary btn-border">
+            Entrar
+          </button>
+          <button v-else type="button" class="btn btn-primary btn-border" disabled>
+            Entrando...
+          </button>
+        </div>
 
         <div v-if="error" class="error-message">{{ error }}</div>
 
@@ -84,7 +86,7 @@ const handleLogin = async () => {
 
 <style scoped>
 /* Keep only layout-specific rules here; generic form/button styles moved to _components.scss */
-.login-container { display:flex; align-items:center; justify-content:center; min-height:100vh; background: linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%); }
+.login-container { display:flex; align-items:center; justify-content:center; min-height:100vh; }
 .login-card { background:white; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.2); padding:40px; width:100%; max-width:400px }
 .demo-tip { text-align:center; color:#999; font-size:12px; margin-top:10px }
 .error-message { color: var(--color-error); font-size:14px; text-align:center; padding:10px; background:#f8d7da; border-radius:6px }

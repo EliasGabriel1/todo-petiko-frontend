@@ -104,6 +104,7 @@
     background: white;
     border-radius: 10px;
     color: #999;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) ;
 }
 
 .empty-state p {
@@ -123,6 +124,17 @@
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     transition: transform 0.3s, box-shadow 0.3s;
+}
+
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s;
 }
 
 .type-card:hover {
