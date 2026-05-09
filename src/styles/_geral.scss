@@ -1,0 +1,351 @@
+@use './variables' as vars;
+
+
+/* Geral styles: consolidated and deduplicated */
+
+.navbar {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #667eea;
+    margin: 0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    color: #666;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #667eea;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    color: #666;
+    width: min-content;
+}
+
+.btn-logout {
+    padding: 8px 16px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.btn-logout:hover {
+    background: #c82333;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-header h2 {
+    color: #333;
+    margin: 0;
+    font-size: 28px;
+}
+
+.search-bar {
+    margin-bottom: 30px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 10px;
+    color: #999;
+}
+
+.empty-state p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.type-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.type-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.type-header {
+    height: 80px;
+    background: #667eea;
+}
+
+.type-content {
+    padding: 20px;
+}
+
+.type-content h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.type-actions {
+    display: flex;
+    gap: 10px
+}
+
+.type-actions .btn {
+    flex: 1;
+    margin: 0
+}
+
+.todos-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px
+}
+
+.todo-item {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+    border-left: 4px solid #667eea;
+}
+
+.todo-item:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px)
+}
+
+.todo-item.completed {
+    background: #f9f9f9;
+    opacity: 0.7
+}
+
+.todo-item.completed .todo-content h3,
+.todo-item.completed .todo-description {
+    text-decoration: line-through;
+    color: #999
+}
+
+.todo-checkbox {
+    display: flex;
+    align-items: center
+}
+
+.todo-checkbox input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #667eea
+}
+
+.todo-content {
+    flex: 1
+}
+
+.todo-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px
+}
+
+.todo-content h3 {
+    margin: 0;
+    color: #333;
+    font-size: 16px
+}
+
+.todo-type {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    color: white;
+    font-size: 11px;
+    font-weight: 600
+}
+
+.todo-description {
+    margin: 8px 0 10px 0;
+    color: #666;
+    font-size: 14px
+}
+
+.todo-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: #999
+}
+
+.todo-actions {
+    display: flex;
+    gap: 5px;
+    white-space: nowrap
+}
+
+.todo-actions .btn {
+    white-space: nowrap
+}
+
+.home-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #f5f7fa
+}
+
+.dashboard h2 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 28px
+}
+
+.welcome-message {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05)
+}
+
+.welcome-message p {
+    color: #666;
+    margin: 10px 0;
+    font-size: 16px
+}
+
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px
+}
+
+.quick-link-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer
+}
+
+.quick-link-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1)
+}
+
+.quick-link-card h3 {
+    color: #333;
+    margin: 0 0 10px 0;
+    font-size: 18px
+}
+
+.quick-link-card p {
+    color: #999;
+    margin: 0;
+    font-size: 14px
+}
+
+@media (max-width: 768px) {
+
+    .navbar-content,
+    .navbar .navbar-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 10px
+    }
+
+    .page-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start
+    }
+
+    .types-grid {
+        grid-template-columns: 1fr
+    }
+
+    .todo-item {
+        flex-direction: column;
+        align-items: flex-start
+    }
+
+    .todo-actions {
+        width: 100%;
+        flex-direction: row
+    }
+
+    .todo-actions .btn {
+        flex: 1
+    }
+}

@@ -1,0 +1,37 @@
+@use './variables' as vars;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Merge root semantic variables (keeps compatibility with existing assets) */
+:root {
+    --font-base: #{vars.$font-sans};
+    --color-primary: #{vars.$color-primary};
+    --color-secondary: #{vars.$color-secondary};
+    --color-background: #{vars.$color-background};
+    --color-card-bg: #{vars.$color-card-bg};
+    --color-text: #{vars.$color-text};
+    --color-border: #{vars.$color-border};
+    --color-heading: #{vars.$color-text};
+    --section-gap: 160px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* In dark mode variables can be overridden if needed */
+        --color-background: #111827;
+        --color-text: #e5e7eb;
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+html{
+    background: #f5f7fa;
+}
