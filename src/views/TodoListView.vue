@@ -11,7 +11,7 @@ import LoadingSpinner from '../components/LoadingSpinner.vue'
 import { useToast } from '../composables/useToast'
 
 const router = useRouter()
-const { todos, todoTypes, todosMeta, isLoadingTodos, isPostingTodo, isUpdatingTodo, isDeletingTodo, fetchTodoTypes, fetchTodosByType, addTodo, updateTodo, deleteTodo, toggleTodo, searchTodos } = useTodoStore()
+const {todos, todoTypes, todosMeta, isLoadingTodos, isPostingTodo, isUpdatingTodo, isDeletingTodo, fetchTodoTypes, fetchTodosByType, addTodo, updateTodo, deleteTodo, toggleTodo, searchTodos } = useTodoStore()
 const toast = useToast()
 const { user, logout } = useAuth()
 const isAdmin = computed(() => (user && user.value && (user.value.role === 'admin' || user.value.is_admin === true|| user.value.is_admin === 1)))

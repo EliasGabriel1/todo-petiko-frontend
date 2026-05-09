@@ -78,7 +78,6 @@ const handleLogin = async () => {
 
         <div v-if="error" class="error-message">{{ error }}</div>
 
-        <p class="demo-tip">Demo: use qualquer email e senha</p>
       </form>
     </div>
   </div>
@@ -88,6 +87,5 @@ const handleLogin = async () => {
 /* Keep only layout-specific rules here; generic form/button styles moved to _components.scss */
 .login-container { display:flex; align-items:center; justify-content:center; min-height:100vh; }
 .login-card { background:white; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.2); padding:40px; width:100%; max-width:400px }
-.demo-tip { text-align:center; color:#999; font-size:12px; margin-top:10px }
 .error-message { color: var(--color-error); font-size:14px; text-align:center; padding:10px; background:#f8d7da; border-radius:6px }
 </style>

@@ -8,7 +8,8 @@ import {
   deleteTodoTypeApi,
   createTodoApi,
   updateTodoApi,
-  deleteTodoApi
+  deleteTodoApi,
+  getCsv
 } from '../services/todoService'
 
 const todoTypes = ref<TodoType[]>([])
@@ -40,6 +41,19 @@ export function useTodoStore() {
       isLoadingTodoTypes.value = false
     }
   }
+
+
+  const fetchCsv = async () => {
+    try {
+      const res = await getCsv();
+      return res
+    } catch (err) {
+      console.error('Failed to fetch todos for type', err)
+      return;
+    } finally {
+      isLoadingTodos.value = false
+    }
+  1}
 
   const fetchTodosByType = async (typeId: string, page = 1, per_page = 10, filters: any = {}) => {
     isLoadingTodos.value = true
@@ -176,6 +190,7 @@ export function useTodoStore() {
     isDeletingTodoType: computed(() => isDeletingTodoType.value),
     fetchTodoTypes,
     fetchTodosByType,
+    fetchCsv,
     addTodoType,
     updateTodoType,
     deleteTodoType,

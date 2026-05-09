@@ -68,6 +68,16 @@ const handleSubmit = () => {
     return
   }
 
+  if (!due_date.value) {
+    toast.show('Por favor, selecione uma data de vencimento de tarefa', 'error')
+    return
+  }
+
+   if (!description.value) {
+    toast.show('Por favor, selecione uma descrição de tarefa', 'error')
+    return
+  }
+
   const todoData = {
     title: title.value,
     description: description.value,
@@ -113,6 +123,7 @@ const handleClose = () => {
             v-model="description"
             placeholder="Descreva a tarefa..."
             rows="4"
+            required
             :disabled="isWorking"
           ></textarea>
         </div>
@@ -134,6 +145,7 @@ const handleClose = () => {
               id="due_date"
               v-model="due_date"
               type="date"
+              required
               :disabled="isWorking"
             />
           </div>

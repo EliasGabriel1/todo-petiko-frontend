@@ -8,6 +8,7 @@
 
 .flex { display: flex; }
 .flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-end { display: flex; justify-content: flex-end; gap: 10px; }
 .sr-only { position: absolute; left: -10000px; }
 
 .d-none { display: none !important; }
@@ -19,3 +20,6 @@
   cursor: not-allowed;
   pointer-events: none;
 }
+
+
+.gap-5 { gap: 5px; }

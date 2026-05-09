@@ -28,6 +28,7 @@ export async function fetchTodoTypesApi(page = 1, per_page = 5, search = ''): Pr
   return { data: list, meta }
 }
 
+
 export async function fetchTodosByTypeApi(typeId: string, page = 1, per_page = 5, filters: any = {}): Promise<{ data: Todo[]; meta: any }> {
   const res = await axios.get(`${apiUrl}/api/todo-types/${typeId}`, { params: { page, per_page, ...filters } })
   const raw = res.data || {}
@@ -47,6 +48,14 @@ export async function fetchTodosByTypeApi(typeId: string, page = 1, per_page = 5
     per_page: raw.todos?.per_page ?? per_page
   }
   return { data: list, meta }
+}
+
+export async function getCsv() {
+  const res = await axios.get(`${apiUrl}/api/todos/export`, {
+    responseType: 'blob'
+  })
+  
+  return res;
 }
 
 export async function createTodoTypeApi(payload: TodoTypeInput) {
